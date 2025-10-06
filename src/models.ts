@@ -36,12 +36,12 @@ export class Book implements IBook {
 
   static fromObject(obj: any): Book {
     return new Book(
-        obj.id,
-        obj.title,
-        obj.author,
-        obj.year,
-        obj.isBorrowed,
-        obj.borrowedBy
+      obj.id,
+      obj.title,
+      obj.author,
+      obj.year,
+      obj.isBorrowed,
+      obj.borrowedBy
     );
   }
 }
@@ -87,11 +87,6 @@ export class User implements IUser {
   }
 
   static fromObject(obj: any): User {
-    return new User(
-        obj.id,
-        obj.name,
-        obj.email,
-        obj.borrowedBooks || []
-    );  
+    return new User(obj.id, obj.name, obj.email, obj.borrowedBooks || []);
   }
 }

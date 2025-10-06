@@ -1,36 +1,34 @@
-import { Book, User, IBook, IUser } from "./models";
-import { Library } from "./library";
+import { Book, User, IBook, IUser } from './models';
+import { Library } from './library';
 
 export class LibraryService {
   private bookLibrary: Library<Book>;
   private userLibrary: Library<User>;
 
   constructor() {
-    this.bookLibrary = new Library<Book>("library_books");
-    this.userLibrary = new Library<User>("library_users");
+    this.bookLibrary = new Library<Book>('library_books');
+    this.userLibrary = new Library<User>('library_users');
   }
 
   addBook(book: Book): void {
     this.bookLibrary.add(book);
   }
 
-
   getBook(id: string): Book | undefined {
     const book = this.bookLibrary.getById(id);
     return book ? Book.fromObject(book) : undefined;
   }
-
 
   getAllBooks(): Book[] {
     return this.bookLibrary.findAllWithInstances() as Book[];
   }
 
   getAvailableBooks(): Book[] {
-    return this.bookLibrary.findAll((book) => !book.isBorrowed);
+    return this.bookLibrary.findAll(book => !book.isBorrowed);
   }
 
   getBorrowedBooks(): Book[] {
-    return this.bookLibrary.findAll((book) => book.isBorrowed);
+    return this.bookLibrary.findAll(book => book.isBorrowed);
   }
 
   addUser(user: User): void {
@@ -43,7 +41,7 @@ export class LibraryService {
   }
 
   getAllUsers(): User[] {
-      return this.userLibrary.findAllWithInstances() as User[];
+    return this.userLibrary.findAllWithInstances() as User[];
   }
 
   borrowBook(bookId: string, userId: string): boolean {

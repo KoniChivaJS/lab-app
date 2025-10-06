@@ -11,7 +11,7 @@ export class Validation {
     if (!year.trim()) errors.push("Рік видання обов'язковий");
 
     if (year.trim() && !/^\d{4}$/.test(year)) {
-      errors.push("Рік видання має бути чотиризначним числом");
+      errors.push('Рік видання має бути чотиризначним числом');
     }
 
     return {
@@ -27,7 +27,7 @@ export class Validation {
     if (!email.trim()) errors.push("Email обов'язковий");
 
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errors.push("Невірний формат email");
+      errors.push('Невірний формат email');
     }
 
     return {
@@ -41,7 +41,7 @@ export class Validation {
 
     if (!userId.trim()) errors.push("ID користувача обов'язковий");
     if (userId.trim() && !/^\d+$/.test(userId)) {
-      errors.push("ID користувача має містити тільки цифри");
+      errors.push('ID користувача має містити тільки цифри');
     }
 
     return {

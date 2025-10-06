@@ -3,7 +3,7 @@ export class Storage {
     try {
       localStorage.setItem(key, JSON.stringify(data));
     } catch (error) {
-      console.error("Помилка збереження в LocalStorage:", error);
+      console.error('Помилка збереження в LocalStorage:', error);
     }
   }
 
@@ -12,7 +12,7 @@ export class Storage {
       const stored = localStorage.getItem(key);
       return stored ? JSON.parse(stored) : null;
     } catch (error) {
-      console.error("Помилка завантаження з LocalStorage:", error);
+      console.error('Помилка завантаження з LocalStorage:', error);
       return null;
     }
   }
@@ -21,7 +21,7 @@ export class Storage {
     try {
       localStorage.removeItem(key);
     } catch (error) {
-      console.error("Помилка видалення з LocalStorage:", error);
+      console.error('Помилка видалення з LocalStorage:', error);
     }
   }
 
@@ -29,7 +29,7 @@ export class Storage {
     try {
       localStorage.clear();
     } catch (error) {
-      console.error("Помилка очищення LocalStorage:", error);
+      console.error('Помилка очищення LocalStorage:', error);
     }
   }
 }

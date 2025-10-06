@@ -1,9 +1,9 @@
 export class Modal {
   static showBorrowModal(bookTitle: string): Promise<string> {
-    return new Promise((resolve) => {
-      const modal = document.createElement("div");
-      modal.className = "modal fade show";
-      modal.style.display = "block";
+    return new Promise(resolve => {
+      const modal = document.createElement('div');
+      modal.className = 'modal fade show';
+      modal.style.display = 'block';
       modal.innerHTML = `
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -24,34 +24,34 @@ export class Modal {
                 </div>
             `;
 
-      const backdrop = document.createElement("div");
-      backdrop.className = "modal-backdrop fade show";
+      const backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop fade show';
 
       document.body.appendChild(backdrop);
       document.body.appendChild(modal);
-      document.body.classList.add("modal-open");
+      document.body.classList.add('modal-open');
 
-      const cancelBtn = modal.querySelector("#cancelBtn") as HTMLButtonElement;
+      const cancelBtn = modal.querySelector('#cancelBtn') as HTMLButtonElement;
       const confirmBtn = modal.querySelector(
-        "#confirmBtn"
+        '#confirmBtn'
       ) as HTMLButtonElement;
-      const closeXBtn = modal.querySelector("#closeXBtn") as HTMLButtonElement;
+      const closeXBtn = modal.querySelector('#closeXBtn') as HTMLButtonElement;
       const userIdInput = modal.querySelector(
-        "#userIdInput"
+        '#userIdInput'
       ) as HTMLInputElement;
       const errorMessage = modal.querySelector(
-        "#errorMessage"
+        '#errorMessage'
       ) as HTMLDivElement;
 
       const cleanup = () => {
         document.body.removeChild(modal);
         document.body.removeChild(backdrop);
-        document.body.classList.remove("modal-open");
+        document.body.classList.remove('modal-open');
       };
 
       const handleCancel = () => {
         cleanup();
-        resolve("");
+        resolve('');
       };
 
       const handleConfirm = () => {
@@ -60,23 +60,23 @@ export class Modal {
           cleanup();
           resolve(userId);
         } else {
-          errorMessage.textContent = "Будь ласка, введіть ID користувача";
-          userIdInput.classList.add("is-invalid");
+          errorMessage.textContent = 'Будь ласка, введіть ID користувача';
+          userIdInput.classList.add('is-invalid');
         }
       };
 
-      cancelBtn.addEventListener("click", handleCancel);
-      confirmBtn.addEventListener("click", handleConfirm);
-      closeXBtn.addEventListener("click", handleCancel);
+      cancelBtn.addEventListener('click', handleCancel);
+      confirmBtn.addEventListener('click', handleConfirm);
+      closeXBtn.addEventListener('click', handleCancel);
 
       const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
+        if (e.key === 'Escape') {
           handleCancel();
-          document.removeEventListener("keydown", handleEscape);
+          document.removeEventListener('keydown', handleEscape);
         }
       };
 
-      document.addEventListener("keydown", handleEscape);
+      document.addEventListener('keydown', handleEscape);
 
       setTimeout(() => {
         userIdInput.focus();
@@ -85,10 +85,10 @@ export class Modal {
   }
 
   static showSuccessMessage(message: string): Promise<void> {
-    return new Promise((resolve) => {
-      const modal = document.createElement("div");
-      modal.className = "modal fade show";
-      modal.style.display = "block";
+    return new Promise(resolve => {
+      const modal = document.createElement('div');
+      modal.className = 'modal fade show';
+      modal.style.display = 'block';
       modal.innerHTML = `
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -108,46 +108,46 @@ export class Modal {
                 </div>
             `;
 
-      const backdrop = document.createElement("div");
-      backdrop.className = "modal-backdrop fade show";
+      const backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop fade show';
 
       document.body.appendChild(backdrop);
       document.body.appendChild(modal);
-      document.body.classList.add("modal-open");
+      document.body.classList.add('modal-open');
 
-      const closeBtn = modal.querySelector("#closeBtn") as HTMLButtonElement;
+      const closeBtn = modal.querySelector('#closeBtn') as HTMLButtonElement;
       const closeXBtn = modal.querySelector(
-        "#closeXBtnSuccess"
+        '#closeXBtnSuccess'
       ) as HTMLButtonElement;
 
       const cleanup = () => {
         document.body.removeChild(modal);
         document.body.removeChild(backdrop);
-        document.body.classList.remove("modal-open");
+        document.body.classList.remove('modal-open');
         resolve();
       };
 
-      closeBtn.addEventListener("click", cleanup);
-      closeXBtn.addEventListener("click", cleanup);
+      closeBtn.addEventListener('click', cleanup);
+      closeXBtn.addEventListener('click', cleanup);
 
       const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
+        if (e.key === 'Escape') {
           cleanup();
-          document.removeEventListener("keydown", handleEscape);
+          document.removeEventListener('keydown', handleEscape);
         }
       };
 
-      document.addEventListener("keydown", handleEscape);
+      document.addEventListener('keydown', handleEscape);
     });
   }
 
   static showError(message: string): void {
-    const alertContainer = document.createElement("div");
-    alertContainer.style.position = "fixed";
-    alertContainer.style.top = "20px";
-    alertContainer.style.right = "20px";
-    alertContainer.style.zIndex = "9999";
-    alertContainer.style.minWidth = "300px";
+    const alertContainer = document.createElement('div');
+    alertContainer.style.position = 'fixed';
+    alertContainer.style.top = '20px';
+    alertContainer.style.right = '20px';
+    alertContainer.style.zIndex = '9999';
+    alertContainer.style.minWidth = '300px';
 
     alertContainer.innerHTML = `
             <div class="alert alert-danger alert-dismissible fade show" role="alert" style="display: block;">
@@ -159,9 +159,9 @@ export class Modal {
     document.body.appendChild(alertContainer);
 
     const closeBtn = alertContainer.querySelector(
-      "#closeErrorBtn"
+      '#closeErrorBtn'
     ) as HTMLButtonElement;
-    closeBtn.addEventListener("click", () => {
+    closeBtn.addEventListener('click', () => {
       if (alertContainer.parentNode) {
         alertContainer.parentNode.removeChild(alertContainer);
       }
